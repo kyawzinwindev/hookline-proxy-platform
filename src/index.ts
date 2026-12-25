@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import { serve } from "@hono/node-server";
 import { env } from "./config/env.js";
 import "./config/redis.js";
+import webhooks from "./routes/webhooks.js";
 
 const app = new Hono();
 
@@ -15,6 +16,8 @@ app.get("/health", (c) => {
 });
 
 const port = env.PORT;
+
+app.route("/webhooks", webhooks);
 
 serve(
   {
