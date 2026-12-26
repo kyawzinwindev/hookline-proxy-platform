@@ -25,7 +25,7 @@ webhooks.post("/:endpointId", async (c) => {
   }
 
   const idempotencyKey: string | undefined = c.req.header("x-idempotency-key");
-  const key = idempotencyKey ?? crypto.randomUUID();
+  const key = idempotencyKey ?? crypto.createHash("sha256").update(JSON.stringify(payload)).digest("hex");
   const headers = c.req.header();
 
   const result = await redis.set(
